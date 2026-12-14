@@ -8,3 +8,8 @@ export const clamp = (n, lo, hi) => {
   if (n > hi) return hi;
   return n;
 };
+
+export const clampPercent = (value) => {
+  if (!Number.isFinite(value)) return null;
+  return clamp(value, 0, 100);
+};
