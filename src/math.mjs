@@ -1,1 +1,15 @@
+import { validBounds } from './bounds.mjs';
+
 export const add = (a, b) => a + b;
+
+export const clamp = (n, lo, hi) => {
+  if (!validBounds(lo, hi)) return null;
+  if (n < lo) return lo;
+  if (n > hi) return hi;
+  return n;
+};
+
+export const clampPercent = (value) => {
+  if (!Number.isFinite(value)) return null;
+  return clamp(value, 0, 100);
+};
